@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משחק המרגל - מארח</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Screen: Create Room -->
+        <div id="create-screen">
+            <div class="emoji">🕵️</div>
+            <h1>משחק המרגל</h1>
+            <p class="subtitle">מצב רב-שחקנים</p>
+
+            <div class="instructions">
+                <strong>איך זה עובד?</strong><br>
+                • צור חדר וקבל קוד<br>
+                • שתף את הקוד עם השחקנים<br>
+                • כל שחקן נכנס מהטלפון שלו<br>
+                • כל אחד רואה את התפקיד שלו בפרטיות!
+            </div>
+
+            <button class="btn btn-primary" id="create-room-btn">צור חדר חדש</button>
+        </div>
+
+        <!-- Screen: Lobby -->
+        <div id="lobby-screen" class="hidden">
+            <h2>חדר משחק</h2>
+
+            <div class="room-code-display">
+                <div class="label">קוד החדר</div>
+                <div class="code" id="room-code"></div>
+                <div class="label">שתפו את הקוד עם השחקנים</div>
+            </div>
+
+            <div class="url-display" id="player-url"></div>
+
+            <h3 style="margin: 20px 0 10px;">שחקנים:</h3>
+            <div class="player-lobby-list" id="lobby-players"></div>
+
+            <h3 style="margin: 20px 0 10px;">רמת קושי:</h3>
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-diff="easy">קל</button>
+                <button class="difficulty-btn" data-diff="medium">בינוני</button>
+                <button class="difficulty-btn" data-diff="hard">קשה</button>
+            </div>
+
+            <h3 style="margin: 20px 0 10px;">מקום מותאם אישית:</h3>
+            <div class="custom-location-input">
+                <input type="text" id="custom-location" placeholder="שם המקום">
+                <button class="btn btn-vote" id="add-location-btn">הוסף</button>
+            </div>
+            <div id="custom-locations-list" style="margin-bottom: 15px;"></div>
+
+            <button class="btn btn-primary" id="start-game-btn" disabled>
+                התחל משחק (צריך לפחות 3 שחקנים)
+            </button>
+        </div>
+
+        <!-- Screen: Role Reveal Waiting -->
+        <div id="role-reveal-screen" class="hidden">
+            <h2>חשיפת תפקידים</h2>
+            <p class="subtitle">ממתין לשחקנים שיראו את התפקיד שלהם...</p>
+
+            <div class="progress-bar">
+                <div class="fill" id="ready-progress" style="width: 0%"></div>
+            </div>
+            <p class="subtitle" id="ready-count">0/0 שחקנים מוכנים</p>
+
+            <div class="player-lobby-list" id="ready-players"></div>
+
+            <button class="btn btn-primary" id="start-questions-btn" disabled>
+                כולם מוכנים? מתחילים!
+            </button>
+        </div>
+
+        <!-- Screen: Questions Phase -->
+        <div id="questions-screen" class="hidden">
+            <h2>שלב השאלות</h2>
+
+            <div class="timer" id="timer">02:00</div>
+
+            <div class="turn-indicator">
+                <h3>התור של: <span id="current-player"></span></h3>
+                <p>שאל שאלה לאחד השחקנים!</p>
+            </div>
+
+            <button class="btn btn-primary" id="next-turn-btn">השחקן הבא</button>
+            <button class="btn btn-secondary" id="go-voting-btn">עבור להצבעה</button>
+        </div>
+
+        <!-- Screen: Voting Phase -->
+        <div id="voting-screen" class="hidden">
+            <h2>הצבעה</h2>
+            <p class="subtitle">ממתין לשחקנים שיצביעו...</p>
+
+            <div class="progress-bar">
+                <div class="fill" id="vote-progress" style="width: 0%"></div>
+            </div>
+            <p class="subtitle" id="vote-count">0/0 הצביעו</p>
+
+            <button class="btn btn-secondary" id="end-voting-btn">סיים הצבעה וחשוף</button>
+        </div>
+
+        <!-- Screen: Results -->
+        <div id="results-screen" class="hidden">
+            <div id="results-content"></div>
+
+            <div class="score-board">
+                <h3 style="text-align: center; margin-bottom: 15px;">טבלת ניקוד</h3>
+                <div id="score-board"></div>
+            </div>
+
+            <button class="btn btn-primary" id="play-again-btn">משחק חדש (אותם שחקנים)</button>
+            <button class="btn btn-secondary" id="reset-btn">חזור ללובי</button>
+        </div>
+
+        <!-- Disconnected overlay -->
+        <div id="disconnected-screen" class="hidden">
+            <div class="waiting-overlay">
+                <div class="spinner"></div>
+                <h3>מנסה להתחבר מחדש...</h3>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/host.js"></script>
+</body>
+</html>

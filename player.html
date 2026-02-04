@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משחק המרגל</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Screen: Join -->
+        <div id="join-screen">
+            <div class="emoji">🕵️</div>
+            <h1>משחק המרגל</h1>
+            <p class="subtitle">הכנס את שמך וקוד החדר כדי להצטרף</p>
+
+            <div id="error-box" class="error-message hidden"></div>
+
+            <input type="text" id="player-name" placeholder="השם שלך" autocomplete="off">
+            <input type="text" id="room-code-input" placeholder="קוד חדר (4 ספרות)" maxlength="4" inputmode="numeric" autocomplete="off">
+
+            <button class="btn btn-primary" id="join-btn">הצטרף למשחק</button>
+        </div>
+
+        <!-- Screen: Lobby -->
+        <div id="lobby-screen" class="hidden">
+            <h2>בחדר!</h2>
+
+            <div class="room-code-display">
+                <div class="label">קוד החדר</div>
+                <div class="code" id="display-room-code"></div>
+            </div>
+
+            <div class="connection-status connected" id="connection-status">מחובר</div>
+
+            <h3 style="margin: 10px 0;">שחקנים בחדר:</h3>
+            <div class="player-lobby-list" id="lobby-players"></div>
+
+            <div class="waiting-overlay">
+                <div class="spinner"></div>
+                <p>ממתין למארח שיתחיל את המשחק...</p>
+            </div>
+        </div>
+
+        <!-- Screen: Role Reveal -->
+        <div id="role-reveal-screen" class="hidden">
+            <h2>התפקיד שלך</h2>
+
+            <!-- Tap to reveal -->
+            <div class="tap-to-reveal" id="tap-to-reveal">
+                <h3>לחץ כדי לחשוף את התפקיד שלך</h3>
+                <p>ודא שאף אחד לא מציץ!</p>
+            </div>
+
+            <!-- Role card (hidden initially) -->
+            <div id="role-card" class="hidden"></div>
+
+            <button class="btn btn-primary hidden" id="ready-btn">ראיתי, אני מוכן!</button>
+        </div>
+
+        <!-- Screen: Waiting for others -->
+        <div id="waiting-screen" class="hidden">
+            <h2>ממתין...</h2>
+            <div class="waiting-overlay">
+                <div class="spinner"></div>
+                <p id="waiting-message">ממתין לשאר השחקנים...</p>
+            </div>
+        </div>
+
+        <!-- Screen: Questions Phase -->
+        <div id="questions-screen" class="hidden">
+            <h2>שלב השאלות</h2>
+
+            <div class="timer" id="timer">02:00</div>
+
+            <div class="turn-indicator" id="turn-indicator">
+                <h3>התור של: <span id="current-player"></span></h3>
+                <p id="turn-subtitle">שאל שאלה לאחד השחקנים!</p>
+            </div>
+        </div>
+
+        <!-- Screen: Voting -->
+        <div id="voting-screen" class="hidden">
+            <h2>הצבעה</h2>
+            <p class="subtitle">מי לדעתך המרגל?</p>
+
+            <div id="vote-options"></div>
+
+            <button class="btn btn-secondary" id="confirm-vote-btn" disabled>אשר הצבעה</button>
+        </div>
+
+        <!-- Screen: Vote Submitted -->
+        <div id="vote-submitted-screen" class="hidden">
+            <h2>ההצבעה נשלחה!</h2>
+            <div class="waiting-overlay">
+                <div class="spinner"></div>
+                <p>ממתין לשאר השחקנים...</p>
+            </div>
+        </div>
+
+        <!-- Screen: Results -->
+        <div id="results-screen" class="hidden">
+            <div id="results-content"></div>
+
+            <div class="score-board">
+                <h3 style="text-align: center; margin-bottom: 15px;">טבלת ניקוד</h3>
+                <div id="score-board"></div>
+            </div>
+
+            <div class="waiting-overlay">
+                <p>ממתין למארח...</p>
+            </div>
+        </div>
+
+        <!-- Screen: Host Disconnected -->
+        <div id="host-disconnected-screen" class="hidden">
+            <div class="emoji">😵</div>
+            <h2>המארח התנתק</h2>
+            <p class="subtitle">ממתין שהמארח יתחבר מחדש...</p>
+            <div class="waiting-overlay">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/player.js"></script>
+</body>
+</html>
